@@ -1,0 +1,59 @@
+
+name: Build FRESHBITE Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Prepare web app
+        run: |
+          mkdir -p www
+          cp -R ./* www/
+          test -n "$(find www -maxdepth 1 -iname '*.html' -print -quit)" || exit 1
+          HTML=$(find www -maxdepth 1 -iname '*.html' -print -quit)
+          cp "$HTML" www/index.html
+
+      - name: Install Capacitor
+        run: |
+          npm init -y
+          npm install @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+
+      - name: Configure Android
+        run: |
+          npx cap init FreshBite com.freshbite.ghana --web-dir=www
+          npx cap add android
+          npx cap sync android
+
+      - name: Build APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: FRESHBITE-Android-APK
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          
