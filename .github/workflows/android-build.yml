@@ -26,13 +26,18 @@ jobs:
           distribution: temurin
           java-version: 21
 
+      
       - name: Prepare web app
         run: |
           mkdir -p www
-          cp -R ./* www/
-          test -n "$(find www -maxdepth 1 -iname '*.html' -print -quit)" || exit 1
-          HTML=$(find www -maxdepth 1 -iname '*.html' -print -quit)
+          rsync -a --exclude='www/' --exclude='.git/' --exclude='.github/' --exclude='android/' --exclude='node_modules/' ./ www/
+          HTML=$(find www -maxdepth 1 -iname '*.html' ! -name index.html -print -quit)
+          if [ -z "$HTML" ]; then
+            HTML=$(find www -maxdepth 1 -iname '*.html' -print -quit)
+          fi
+          test -n "$HTML"
           cp "$HTML" www/index.html
+          
 
       - name: Install Capacitor
         run: |
