@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="theme-color" content="#f26b21">
+    <title>FreshBite Ghana | Food Marketplace</title>
+    <style>
+:root{--orange:#f26b21;--orange2:#fff0e6;--ink:#20242b;--muted:#6b7280;--cream:#fffaf6;--line:#eee7e1;--green:#16834a}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer}
+header{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line)}
+.nav{max-width:1180px;margin:auto;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px}
+.brand{font-size:1.5rem;font-weight:900;letter-spacing:-1px;color:var(--orange)}.brand span{color:var(--ink)}
+.navlinks{display:flex;gap:24px}.navlinks a{color:var(--ink);text-decoration:none;font-weight:650;font-size:.94rem}
+.btn{border:0;border-radius:12px;padding:12px 17px;font-weight:750}.btn-primary{background:var(--orange);color:white}.btn-primary:hover{background:#d95712}.btn-light{background:var(--orange2);color:#b94a10}
+.cart-button{background:var(--ink);color:white;border:0;border-radius:12px;padding:11px 15px;font-weight:750}
+.hero{max-width:1180px;margin:25px auto 10px;padding:32px 22px;display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:center}
+.eyebrow{font-weight:850;color:var(--orange);letter-spacing:2px;font-size:.78rem}.hero h1{font-size:clamp(2.5rem,5vw,4.5rem);line-height:1.02;letter-spacing:-2px;margin:12px 0}.hero h1 span{color:var(--orange)}.hero p{color:var(--muted);font-size:1.08rem;line-height:1.7;max-width:510px}.hero img{width:100%;height:350px;object-fit:cover;border-radius:25px}
+.perks{max-width:1136px;margin:0 auto 20px;padding:0 22px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.perk{background:white;border:1px solid var(--line);border-radius:14px;padding:15px;display:flex;gap:11px;align-items:center}.perk b{display:block}.perk small{color:var(--muted)}
+main section.content{max-width:1180px;margin:0 auto;padding:30px 22px}.heading{display:flex;align-items:end;justify-content:space-between;gap:15px;margin-bottom:20px}.heading h2{font-size:1.9rem;margin:0 0 5px;letter-spacing:-.7px}.muted{color:var(--muted);margin:0}
+.toolbar{display:flex;gap:10px;margin:18px 0}.field{border:1px solid var(--line);border-radius:11px;padding:12px 13px;background:white;min-width:0}.search{flex:1}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:2px 0 16px}.chip{white-space:nowrap;border:1px solid #f5c9ad;background:#fff;color:#98400f;border-radius:30px;padding:9px 15px;font-weight:700}.chip.active{background:var(--orange);border-color:var(--orange);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}.product{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden;transition:.18s}.product:hover{transform:translateY(-3px);box-shadow:0 10px 25px #31200e12}.product img{width:100%;height:190px;object-fit:cover;background:#f4eee8}.product-body{padding:15px}.tag{font-size:.72rem;font-weight:800;color:#b44d13;background:var(--orange2);padding:5px 9px;border-radius:20px;display:inline-block}.product h3{margin:10px 0 6px;font-size:1.08rem}.product p{margin:0 0 14px;color:var(--muted);font-size:.9rem;line-height:1.45;min-height:40px}.product-foot{display:flex;align-items:center;justify-content:space-between;gap:8px}.price{font-weight:900;font-size:1.08rem}.add{background:var(--orange2);color:#b94a10;border:0;border-radius:10px;padding:10px 13px;font-weight:800}.add:hover{background:var(--orange);color:white}
+.info-panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:23px;line-height:1.7;color:var(--muted)}.info-panel h2{color:var(--ink);margin-top:0}
+footer{background:#20242b;color:#fff;padding:30px 22px;text-align:center;margin-top:30px}footer p{color:#cbd0d7}
+.overlay{display:none;position:fixed;inset:0;background:#0008;z-index:30;justify-content:flex-end}.overlay.show{display:flex}.drawer{width:min(510px,100%);height:100%;overflow:auto;background:white;padding:22px}.drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:12px}.drawer-head h2{margin:0}.close{border:0;background:#f3f4f6;border-radius:9px;padding:9px 12px}
+.cart-line{display:grid;grid-template-columns:1fr auto auto;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.cart-line small{color:var(--muted)}.qty{display:flex;align-items:center;gap:8px}.qty button{border:0;background:#f2f2f2;border-radius:7px;padding:5px 9px}.remove{border:0;background:none;color:#b45309;font-size:.8rem}
+.empty{padding:25px 0;color:var(--muted)}.summary{margin:18px 0;background:#fff8f2;border-radius:13px;padding:14px}.sumrow{display:flex;justify-content:space-between;margin:7px 0;color:#555}.sumrow.total{font-size:1.18rem;font-weight:900;color:var(--ink);border-top:1px solid #f1dfd2;padding-top:12px;margin-top:12px}
+.checkout{display:grid;gap:11px}.checkout h3{margin:12px 0 0}.checkout label{font-size:.88rem;font-weight:750}.checkout input,.checkout textarea,.checkout select{width:100%;margin-top:5px}.choice-row{display:grid;grid-template-columns:1fr 1fr;gap:9px}.choice{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;gap:8px;align-items:flex-start}.choice:has(input:checked){border-color:var(--orange);background:#fff8f2}.choice input{width:auto;margin:3px 0 0;accent-color:var(--orange)}.help{font-size:.8rem;line-height:1.5;color:var(--muted);margin:0}.hidden{display:none!important}.notice{border-radius:11px;background:#fff7e6;color:#76501b;padding:12px;font-size:.83rem;line-height:1.5}
+@media(max-width:780px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding-top:20px}.hero img{height:250px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.perks{grid-template-columns:1fr}.perk{padding:12px}}
+@media(max-width:500px){.nav{padding:12px 15px}.hero,main section.content{padding-left:15px;padding-right:15px}.hero h1{font-size:2.8rem}.grid{grid-template-columns:1fr}.product img{height:215px}.toolbar{flex-direction:column}.heading{align-items:flex-start;flex-direction:column}.drawer{padding:17px}.choice-row{grid-template-columns:1fr}}
+</style>
+  </head>
+  <body>
+    <header>
+      <div class="nav">
+        <a class="brand" href="#home" style="text-decoration:none">Fresh<span>Bite</span> 🍊</a>
+        <nav class="navlinks">
+          <a href="#home">Home</a>
+          <a href="#menu">Shop food</a>
+          <a href="#how">How it works</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <button class="cart-button" onclick="openCart()">🛒 Cart <span id="cartCount">0</span>
+      </button>
+    </div>
+  </header>
+  <section class="hero" id="home">
+    <div>
+      <div class="eyebrow">YOUR ONLINE FOOD MARKETPLACE</div>
+      <h1>Every craving.<br>
+        <span>One place.</span>
+      </h1>
+      <p>Shop delicious meals, local favourites, snacks, drinks, groceries and more. Choose delivery to your door or collect your order yourself.</p>
+      <a class="btn btn-primary" href="#menu" style="display:inline-block;text-decoration:none">Explore food <span aria-hidden="true">→</span>
+    </a>
+  </div>
+  <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=1100&q=85" alt="A table filled with delicious food">
+</section>
+<div class="perks">
+  <div class="perk">
+    <span>🥘</span>
+    <div>
+      <b>Plenty of choices</b>
+      <small>Meals, snacks, drinks and groceries</small>
+    </div>
+  </div>
+  <div class="perk">
+    <span>🛵</span>
+    <div>
+      <b>Flexible fulfilment</b>
+      <small>Home delivery or store pickup</small>
+    </div>
+  </div>
+  <div class="perk">
+    <span>📱</span>
+    <div>
+      <b>Easy checkout</b>
+      <small>Choose Mobile Money or card</small>
+    </div>
+  </div>
+</div>
+<main>
+  <section class="content" id="menu">
+    <div class="heading">
+      <div>
+        <h2>Explore the food market</h2>
+        <p class="muted">Find something delicious today.</p>
+      </div>
+      <span class="muted" id="resultCount">
+      </span>
+    </div>
+    <div class="toolbar">
+      <input class="field search" id="search" placeholder="Search food, meals, drinks..." oninput="renderProducts()">
+      <select class="field" id="sort" onchange="renderProducts()">
+        <option value="featured">Featured items</option>
+        <option value="low">Price: low to high</option>
+        <option value="high">Price: high to low</option>
+      </select>
+    </div>
+    <div class="chips" id="categories">
+    </div>
+    <div class="grid" id="products">
+    </div>
+  </section>
+  <section class="content" id="how">
+    <div class="info-panel">
+      <h2>Simple ordering, your way</h2>
+      <p>
+        <b>1. Choose your food.</b> Browse the market and add items to your cart.</p>
+        <p>
+          <b>2. Select fulfilment.</b> Have your order delivered or choose pickup.</p>
+          <p>
+            <b>3. Choose payment.</b> Select MTN Mobile Money or card at checkout. Online payment must be connected to a payment provider before real payments can be collected.</p>
+          </div>
+        </section>
+        <section class="content" id="contact">
+          <div class="info-panel">
+            <h2>Welcome to FreshBite</h2>
+            <p>We are building a convenient place to discover and order food. For now, checkout sends your order request to the business through WhatsApp after the business number is configured.</p>
+          </div>
+        </section>
+      </main>
+      <footer>
+        <b>FreshBite Ghana</b>
+        <p>Good food. Good mood.</p>
+        <small>© 2026 FreshBite. All rights reserved.</small>
+      </footer>
+      <div class="overlay" id="overlay" onclick="if(event.target===this)closeCart()">
+        <aside class="drawer" aria-label="Shopping cart">
+          <div class="drawer-head">
+            <h2>Your cart</h2>
+            <button class="close" onclick="closeCart()" aria-label="Close cart">✕</button>
+          </div>
+          <div id="cartItems">
+          </div>
+          <div class="summary">
+            <div class="sumrow">
+              <span>Items subtotal</span>
+              <b id="subtotal">GH₵0.00</b>
+            </div>
+            <div class="sumrow">
+              <span>Delivery fee</span>
+              <b id="deliveryFee">GH₵0.00</b>
+            </div>
+            <div class="sumrow total">
+              <span>Total</span>
+              <span id="grandTotal">GH₵0.00</span>
+            </div>
+          </div>
+          <form class="checkout" id="checkoutForm" onsubmit="submitOrder(event)">
+            <h3>How would you like to receive it?</h3>
+            <div class="choice-row">
+              <label class="choice">
+                <input type="radio" name="fulfilment" value="Delivery" checked onchange="updateCart()"> <span>🛵 <b>Delivery</b>
+                <br>
+                <small>To your address</small>
+              </span>
+            </label>
+            <label class="choice">
+              <input type="radio" name="fulfilment" value="Pickup" onchange="updateCart()"> <span>🏃 <b>Pickup</b>
+              <br>
+              <small>Collect your order</small>
+            </span>
+          </label>
+        </div>
+        <div id="addressField">
+          <label>Delivery address<input class="field" id="address" placeholder="House number, street, area">
+          </label>
+        </div>
+        <div id="pickupField" class="hidden">
+          <label>Pickup location / branch<input class="field" id="pickupLocation" placeholder="Choose or enter a pickup branch">
+          </label>
+        </div>
+        <h3>Your details</h3>
+        <label>Full name<input class="field" id="customer" required placeholder="Your name">
+        </label>
+        <label>Phone number<input class="field" id="phone" type="tel" required placeholder="e.g. 024 123 4567">
+        </label>
+        <h3>Payment method</h3>
+        <div class="choice-row">
+          <label class="choice">
+            <input type="radio" name="payment" value="MTN Mobile Money" checked> <span>📱 <b>MTN MoMo</b>
+            <br>
+            <small>Mobile Money</small>
+          </span>
+        </label>
+        <label class="choice">
+          <input type="radio" name="payment" value="Card"> <span>💳 <b>Bank card</b>
+          <br>
+          <small>Visa / Mastercard</small>
+        </span>
+      </label>
+    </div>
+    <label>Order notes (optional)<textarea class="field" id="notes" rows="2" placeholder="Any special instructions?">
+    </textarea>
+  </label>
+  <div class="notice">Payment selection is a request preference only in this demo. No money is charged here. To accept real MTN MoMo and card payments, the owner must connect a secure payment gateway (for example, Paystack or Flutterwave) and configure merchant credentials.</div>
+  <button class="btn btn-primary" type="submit">Send order request on WhatsApp</button>
+  <p class="help">Your order will open in WhatsApp for the seller to confirm availability, fulfilment and payment instructions.</p>
+</form>
+</aside>
+</div>
+<script>
+const products=[
+{id:1,name:"Jollof Rice & Chicken",cat:"Ghanaian meals",price:55,desc:"Ghana-style jollof served with seasoned chicken.",img:"https://images.unsplash.com/photo-1603133872878-684f208fb84b?auto=format&fit=crop&w=850&q=85"},
+{id:2,name:"Waakye Special",cat:"Ghanaian meals",price:45,desc:"A Ghanaian favourite with tasty accompaniments.",img:"https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=850&q=85"},
+{id:3,name:"Grilled Chicken",cat:"Ghanaian meals",price:65,desc:"Well-seasoned grilled chicken with a tasty side.",img:"https://images.unsplash.com/photo-1532550907401-a500c9a57435?auto=format&fit=crop&w=850&q=85"},
+{id:4,name:"Beef Burger",cat:"Fast food",price:48,desc:"A juicy burger stacked with fresh toppings.",img:"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=850&q=85"},
+{id:5,name:"Margherita Pizza",cat:"Fast food",price:75,desc:"Classic pizza with tomato, cheese and herbs.",img:"https://images.unsplash.com/photo-1579751626657-72bc17010498?auto=format&fit=crop&w=850&q=85"},
+{id:6,name:"Spring Rolls",cat:"Snacks",price:25,desc:"Golden, crispy bites for sharing.",img:"https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=850&q=85"},
+{id:7,name:"Fresh Garden Salad",cat:"Healthy food",price:38,desc:"Crisp vegetables with a light dressing.",img:"https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=850&q=85"},
+{id:8,name:"Seasonal Fruit Bowl",cat:"Healthy food",price:28,desc:"A colourful mix of fresh seasonal fruit.",img:"https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=850&q=85"},
+{id:9,name:"Fresh Fruit Juice",cat:"Drinks",price:20,desc:"A refreshing fruit drink, served chilled.",img:"https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=850&q=85"},
+{id:10,name:"Pancakes",cat:"Breakfast",price:32,desc:"Fluffy pancakes for a sweet start.",img:"https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=850&q=85"},
+{id:11,name:"Fresh Vegetables Basket",cat:"Groceries",price:40,desc:"A handy selection of fresh market vegetables.",img:"https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=850&q=85"},
+{id:12,name:"Fresh Bread",cat:"Groceries",price:18,desc:"Soft bakery bread, freshly prepared.",img:"https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=850&q=85"}
+];
+const BUSINESS_WHATSAPP="233000000000"; // Replace with the seller's WhatsApp number, country code included, no + sign.
+const DELIVERY_FEE=15;
+let cart=loadCart(),category="All";
+function money(n){return "GH₵"+Number(n).toFixed(2)}
+function loadCart(){try{return JSON.parse(localStorage.getItem("freshbiteCart")||"{}")}catch(e){return {}}}
+function saveCart(){try{localStorage.setItem("freshbiteCart",JSON.stringify(cart))}catch(e){}}
+function renderCategories(){const cats=["All",...new Set(products.map(p=>p.cat))];document.getElementById("categories").innerHTML=cats.map(c=>`<button class="chip ${category===c?"active":""}" onclick="category=${JSON.stringify(c)};renderCategories();renderProducts()">${c}</button>`).join("")}
+function renderProducts(){let q=document.getElementById("search").value.trim().toLowerCase(),sort=document.getElementById("sort").value;let list=products.filter(p=>(category==="All"||p.cat===category)&&(p.name+" "+p.desc+" "+p.cat).toLowerCase().includes(q));if(sort==="low")list.sort((a,b)=>a.price-b.price);if(sort==="high")list.sort((a,b)=>b.price-a.price);document.getElementById("resultCount").textContent=list.length+" items";document.getElementById("products").innerHTML=list.length?list.map(p=>`<article class="product"><img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.src='https://placehold.co/700x450/f7eee7/8a4b2a?text=FreshBite'"><div class="product-body"><span class="tag">${p.cat}</span><h3>${p.name}</h3><p>${p.desc}</p><div class="product-foot"><span class="price">${money(p.price)}</span><button class="add" onclick="add(${p.id})">＋ Add</button></div></div></article>`).join(""):'<p class="empty">No matching items. Try another search or category.</p>'}
+function add(id){cart[id]=(cart[id]||0)+1;updateCart();openCart()}
+function changeQty(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];updateCart()}
+function fulfilment(){return document.querySelector('input[name="fulfilment"]:checked').value}
+function updateCart(){saveCart();let entries=Object.entries(cart),count=entries.reduce((s,[,q])=>s+q,0),sub=entries.reduce((s,[id,q])=>s+products.find(p=>p.id==id).price*q,0),fee=fulfilment()==="Delivery"&&count?DELIVERY_FEE:0;document.getElementById("cartCount").textContent=count;document.getElementById("cartItems").innerHTML=entries.length?entries.map(([id,q])=>{let p=products.find(x=>x.id==id);return `<div class="cart-line"><div><b>${p.name}</b><br><small>${money(p.price)} each</small><br><button class="remove" onclick="delete cart[${id}];updateCart()">Remove</button></div><div class="qty"><button onclick="changeQty(${id},-1)">−</button><b>${q}</b><button onclick="changeQty(${id},1)">＋</button></div><b>${money(p.price*q)}</b></div>`}).join(""):'<p class="empty">Your cart is empty. Add something delicious from the menu.</p>';document.getElementById("subtotal").textContent=money(sub);document.getElementById("deliveryFee").textContent=fee?money(fee):"Free";document.getElementById("grandTotal").textContent=money(sub+fee);let isDelivery=fulfilment()==="Delivery";document.getElementById("addressField").classList.toggle("hidden",!isDelivery);document.getElementById("pickupField").classList.toggle("hidden",isDelivery);document.getElementById("address").required=isDelivery;document.getElementById("pickupLocation").required=!isDelivery}
+function openCart(){document.getElementById("overlay").classList.add("show");updateCart()}function closeCart(){document.getElementById("overlay").classList.remove("show")}
+function submitOrder(e){e.preventDefault();if(!Object.keys(cart).length){alert("Your cart is empty.");return}let name=document.getElementById("customer").value.trim(),phone=document.getElementById("phone").value.trim(),mode=fulfilment(),payment=document.querySelector('input[name="payment"]:checked').value,sub=Object.entries(cart).reduce((s,[id,q])=>s+products.find(p=>p.id==id).price*q,0),fee=mode==="Delivery"?DELIVERY_FEE:0;let lines=Object.entries(cart).map(([id,q])=>{let p=products.find(x=>x.id==id);return `${q} x ${p.name} - ${money(p.price*q)}`});let msg=`Hello FreshBite! I would like to place an order:\n\n${lines.join("\n")}\n\nSubtotal: ${money(sub)}\nFulfilment: ${mode}\n${mode==="Delivery"?"Delivery address: "+document.getElementById("address").value:"Pickup location: "+document.getElementById("pickupLocation").value}\nDelivery fee: ${money(fee)}\nTOTAL: ${money(sub+fee)}\n\nCustomer: ${name}\nPhone: ${phone}\nPreferred payment: ${payment}\nNotes: ${document.getElementById("notes").value}\n\nPlease confirm availability and send payment instructions.`;
+if(BUSINESS_WHATSAPP==="233000000000"){alert("The website is ready for testing. Before sending real orders, replace BUSINESS_WHATSAPP in the code with your business WhatsApp number (Ghana format: 233 followed by your number). Payment gateway setup is also needed to collect MoMo or card payments online.");return}
+window.open("https://wa.me/"+BUSINESS_WHATSAPP+"?text="+encodeURIComponent(msg),"_blank")}
+renderCategories();renderProducts();updateCart();
+</script>
+</body>
+</html>
